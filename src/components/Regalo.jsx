@@ -6,16 +6,21 @@ import VideoSorpresa from './VideoSorpresa';
 function Regalo({ datos, onCerrarSesion }) {
   const tituloRegalo = datos.tituloRegalo || "¡Feliz Aniversario! ❤️";
   const dedicatoria = datos.dedicatoria || "Gracias por cada momento juntos";
-  const urlCancionSpotify = datos.urlCancionSpotify || "";
+  const urlCancionSpotify = String(datos.urlCancionSpotify || "").trim();
+
+  const spotifyDesactivado =
+    datos.mostrarSpotify === false ||
+    String(datos.mostrarSpotify).toLowerCase() === "false";
+
+  const mostrarSpotify = Boolean(urlCancionSpotify) && !spotifyDesactivado;
 
   return (
     <div className="contenedor-regalo">
       <h1>{tituloRegalo}</h1>
       <p className="dedicatoria">{dedicatoria}</p>
 
-      {/* Reproductor de Spotify comentado para este cliente */}
-      {/* 
-      {urlCancionSpotify && (
+      {/* Reproductor de Spotify controlado por Firestore */}
+      {mostrarSpotify && (
         <div className="reproductor-spotify">
           <iframe
             style={{ borderRadius: '12px' }}
@@ -23,14 +28,13 @@ function Regalo({ datos, onCerrarSesion }) {
             width="100%"
             height="152"
             frameBorder="0"
-            allowfullscreen=""
+            allowFullScreen
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
             loading="lazy"
             title="Spotify Canción"
           ></iframe>
         </div>
-      )} 
-      */}
+      )}
 
       {/* Línea de tiempo / Álbum de fotos */}
       <LineaDeTiempo datos={datos} />

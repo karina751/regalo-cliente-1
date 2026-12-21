@@ -397,3 +397,43 @@ button:active {
   from { opacity: 0; transform: translate(-50%, -45%) scale(0.95); }
   to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
+
+/* Temas configurables por cliente desde Firestore */
+.app-container.tema-celeste-marron {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  color: #382c23;
+}
+
+.app-container.tema-clasico {
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+  color: #3b1d24;
+}
+
+.app-container.tema-clasico .pantalla-bloqueo,
+.app-container.tema-clasico .contenedor-regalo,
+.app-container.tema-clasico .modal-contenido {
+  border-color: #fda4af;
+}
+
+.app-container.tema-clasico .contenedor-regalo h1,
+.app-container.tema-clasico .titulo-final,
+.app-container.tema-clasico .instruccion-globos {
+  color: #881337;
+}
+
+.app-container.tema-clasico .titulo-seccion,
+.app-container.tema-clasico .indicador-pagina {
+  color: #be123c;
+}
+
+.app-container.tema-clasico button,
+.app-container.tema-clasico .btn-reiniciar-experiencia {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  box-shadow: 0 5px 15px rgba(225, 29, 72, 0.25);
+}
+
+.app-container.tema-clasico .tarjeta-momento,
+.app-container.tema-clasico .seccion-interactiva-globos {
+  background: #fff5f5;
+  border-color: #fecdd3;
+}

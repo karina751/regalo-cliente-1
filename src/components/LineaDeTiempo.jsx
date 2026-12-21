@@ -5,13 +5,22 @@ function LineaDeTiempo({ datos }) {
   const textos = datos.textosHistoria || [];
   const fotos = datos.fotosHistoria || datos.fotos || [];
   const tituloSeccion = datos.tituloHistoria || "Nuestra Historia ❤️";
-  
+
+  const rawIntervalo =
+    datos.intervaloCarruselMs ??
+    datos.intervaloCarrusel ??
+    datos.tiempoCarrusel ??
+    60000;
+  const intervaloNum = Number(rawIntervalo);
+  const intervaloMs =
+    Number.isFinite(intervaloNum) && intervaloNum >= 1000 ? intervaloNum : 60000;
+
   const carruselRef = useRef(null);
 
-  // Desplazamiento automático hacia arriba cada 1 minuto (60,000 ms)
+  // Desplazamiento automático hacia arriba según Firestore (por defecto 1 minuto = 60,000 ms)
   useEffect(() => {
     const contenedor = carruselRef.current;
-    if (!contenedor) return;
+    if (!contenedor || textos.length <= 1) return;
 
     const intervalo = setInterval(() => {
       const tarjeta = contenedor.querySelector('.tarjeta-momento');
@@ -23,10 +32,10 @@ function LineaDeTiempo({ datos }) {
       } else {
         contenedor.scrollBy({ top: altoTarjeta, behavior: 'smooth' });
       }
-    }, 60000); // 1 minuto exacto
+    }, intervaloMs);
 
     return () => clearInterval(intervalo);
-  }, [textos.length]);
+  }, [textos.length, intervaloMs]);
 
   // Funciones para pasar de foto manualmente hacia arriba o hacia abajo con botones
   const desplazar = (direccion) => {
@@ -36,9 +45,9 @@ function LineaDeTiempo({ datos }) {
     if (!tarjeta) return;
     const altoTarjeta = tarjeta.offsetHeight + 15;
 
-    contenedor.scrollBy({ 
-      top: direccion === 'arriba' ? -altoTarjeta : altoTarjeta, 
-      behavior: 'smooth' 
+    contenedor.scrollBy({
+      top: direccion === 'arriba' ? -altoTarjeta : altoTarjeta,
+      behavior: 'smooth',
     });
   };
 
@@ -47,20 +56,20 @@ function LineaDeTiempo({ datos }) {
   return (
     <div className="seccion-album">
       <h3 className="titulo-seccion">{tituloSeccion}</h3>
-      
+
       {/* Contenedor del carrusel en formato vertical */}
       <div className="album-carrusel-vertical" ref={carruselRef}>
         {textos.map((parrafo, index) => (
           <div key={index} className="tarjeta-momento">
             {fotos[index] && typeof fotos[index] === 'string' && fotos[index].trim() !== "" && (
               <div className="foto-recuerdo-wrapper">
-                <img 
-                  src={fotos[index]} 
-                  alt={`Momento ${index + 1}`} 
+                <img
+                  src={fotos[index]}
+                  alt={`Momento ${index + 1}`}
                   className="foto-recuerdo"
-                  onError={(e) => { 
+                  onError={(e) => {
                     console.error("Error cargando imagen:", fotos[index]);
-                    e.target.style.display = 'none'; 
+                    e.target.style.display = 'none';
                   }}
                 />
               </div>
@@ -73,15 +82,15 @@ function LineaDeTiempo({ datos }) {
 
       {/* Botones de navegación manual hacia arriba y hacia abajo */}
       <div style={{ display: 'flex', justifyContent: 'center', gap: '15px', marginTop: '12px' }}>
-        <button 
-          onClick={() => desplazar('arriba')} 
+        <button
+          onClick={() => desplazar('arriba')}
           style={{ width: '40px', height: '40px', padding: '0', borderRadius: '50%', fontSize: '1.1rem', boxShadow: '0 3px 8px rgba(2,132,199,0.3)' }}
           title="Anterior"
         >
           ▲
         </button>
-        <button 
-          onClick={() => desplazar('abajo')} 
+        <button
+          onClick={() => desplazar('abajo')}
           style={{ width: '40px', height: '40px', padding: '0', borderRadius: '50%', fontSize: '1.1rem', boxShadow: '0 3px 8px rgba(2,132,199,0.3)' }}
           title="Siguiente"
         >
